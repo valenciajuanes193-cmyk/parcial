@@ -1,0 +1,88 @@
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-white">
+      <h2 class="mb-0"><strong>{{ editId() ? 'Editar' : 'Nuevo' }} estudiante</strong></h2>
+    </div>
+    
+    <div class="card-body">
+      @if (error()) {
+        <div class="alert alert-danger mb-3">
+          {{ error() }}
+        </div>
+      }
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label"><strong>Nombre</strong></label>
+          <input type="text" [(ngModel)]="nombre" class="form-control" placeholder="Ej: Juan Perez">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label"><strong>Edad</strong></label>
+          <input type="number" [(ngModel)]="edad" class="form-control" placeholder="Ej: 20">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label"><strong>Matrícula</strong></label>
+          <input type="text" [(ngModel)]="matricula" class="form-control" placeholder="Ej: 000-ABC">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label"><strong>Prioridad</strong></label>
+          <select [(ngModel)]="prioridad" class="form-control">
+            <option value="">Seleccione una opción</option>
+            <option value="Media">Media</option>
+            <option value="alta">alta</option>
+            <option value="baja">baja</option>
+            <option value="ninguna">ninguna</option>
+          </select>
+          <small class="text-muted">Opciones: Media, alta, baja, ninguna</small>
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <button (click)="save()" class="btn btn-primary me-2" [disabled]="loading()">
+          {{ loading() ? 'Guardando...' : (editId() ? 'Actualizar' : 'Crear') }}
+        </button>
+        <button (click)="resetForm()" class="btn btn-secondary">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-4 shadow">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>IDENTIFICACIÓN</th>
+            <th>Nombres</th>
+            <th>Edad</th>
+            <th>Matrícula</th>
+            <th>Prioridad</th> <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (estudiante of estudiantes(); track estudiante.id) {
+            <tr>
+              <td>{{ estudiante.id }}</td>
+              <td>{{ estudiante.nombre }}</td>
+              <td>{{ estudiante.edad }}</td>
+              <td>{{ estudiante.matricula }}</td>
+              <td>
+                <span class="badge bg-info text-dark">{{ estudiante.prioridad }}</span>
+              </td>
+              <td class="text-center">
+                <button (click)="edit(estudiante)" class="btn btn-primary btn-sm me-2">Editar</button>
+                <button (click)="remove(estudiante.id)" class="btn btn-danger btn-sm">Eliminar</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="text-center py-4">No hay estudiantes registrados.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
